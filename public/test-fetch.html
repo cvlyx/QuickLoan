@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Fetch Request</title>
+</head>
+<body>
+    <h1>Test Fetch Request</h1>
+    <button id="testBtn">Test Deposit Request</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('testBtn').addEventListener('click', function() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Sending request...';
+            
+            fetch('/payment/init-deposit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': 'test-token',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    amount: 100000
+                })
+            })
+            .then(response => {
+                resultDiv.innerHTML += '<br>Status: ' + response.status;
+                return response.json();
+            })
+            .then(data => {
+                resultDiv.innerHTML += '<br>Response: ' + JSON.stringify(data);
+            })
+            .catch(error => {
+                resultDiv.innerHTML += '<br>Error: ' + error.message;
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>
